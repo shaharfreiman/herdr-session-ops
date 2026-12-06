@@ -1,0 +1,20 @@
+{
+  "base": {
+    "at": 1000,
+    "config": {"name": "t", "kinds": {"comment": {"label": "Comment", "short": "#", "look": "b"}}, "world": {"default": "bar"}},
+    "config_dir": "/x",
+    "state": {"working_on": [], "waiting_on_user": [], "items": []},
+    "state_ok": true, "state_error": null, "warnings": [],
+    "session": {"id": "s", "alive": true, "asking": false, "asked_at": null, "snippet": "", "last_activity": 1000, "recent": []},
+    "subagents": [], "worktrees": [], "prs": null, "prs_ok": true
+  },
+  "steps": [
+    {},
+    {"state": {"working_on": [{"about": "flaky CI", "what": "finding the slow test"}], "waiting_on_user": [], "items": []}},
+    {"state": {"working_on": [{"about": "flaky CI", "what": "finding the slow test"}], "waiting_on_user": [], "items": []},
+     "subagents": [{"id": "a9", "labels": ["flaky CI"], "description": "flaky CI: bisect the suite", "implements": false, "since": 0, "finished": false, "cancelled": false}]},
+    {"state": {"working_on": [{"about": "flaky CI", "what": "finding the slow test"}], "waiting_on_user": [{"about": "flaky CI", "question": "skip it?"}], "items": []},
+     "subagents": [{"id": "a9", "labels": ["flaky CI"], "description": "flaky CI: bisect the suite", "implements": false, "since": 0, "finished": false, "cancelled": false}]},
+    {"ticks": 0, "state": {"working_on": [], "waiting_on_user": [], "items": []}}
+  ]
+}

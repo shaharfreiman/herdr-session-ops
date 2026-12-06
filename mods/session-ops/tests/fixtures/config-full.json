@@ -1,0 +1,19 @@
+{
+  "name": "full fixture",
+  "session": {"role": "orchestrator"},
+  "state": "./state-full.json",
+  "kinds": {
+    "comment": {"label": "Review comment", "short": "#", "look": "b", "stages": {"done_local": "done locally"}},
+    "rc": {"label": "Root cause", "short": "RC", "look": "a"}
+  },
+  "sections": ["waiting", "working", "batches", "items", "sessions", "sources", "actions"],
+  "batches": {"label": "Batch", "pr_repo": "example/deploy"},
+  "sources": [{"name": "prod watcher", "brings": "rc", "stale_min": 30}],
+  "actions": [
+    {"id": "merge", "on": "batch", "when": "pr_mergeable", "label": "Merge",
+     "run": ["gh", "pr", "merge", "{pr}", "--repo", "{pr_repo}", "--squash"],
+     "then_tell_session": "Batch {id} PR #{pr} was merged from the panel. Move its items to shipped."},
+    {"id": "nudge", "when": "always", "label": "Nudge", "run": ["true"], "then_tell_session": "The user pressed Nudge in the panel."}
+  ],
+  "world": {"default": "zoo"}
+}

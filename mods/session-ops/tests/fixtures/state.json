@@ -1,0 +1,1 @@
+{"updated":"2026-12-02T11:40:00Z","items":[{"id":"C1","kind":"comment","title":"retry loop leaks","stage":"in_progress"},{"id":"RC2","kind":"rc","title":"bad parse","stage":"delegated"}],"session":{"id":"sess-1","peer":"orchestrator"}}

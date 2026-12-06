@@ -1,0 +1,92 @@
+{
+ "base": {
+  "at": 1000,
+  "config": {
+   "name": "t",
+   "kinds": {
+    "comment": {
+     "label": "Comment",
+     "short": "#",
+     "look": "b"
+    }
+   },
+   "world": {
+    "default": "bar"
+   }
+  },
+  "config_dir": "/x",
+  "state": {
+   "working_on": [],
+   "waiting_on_user": [],
+   "items": []
+  },
+  "state_ok": true,
+  "state_error": null,
+  "warnings": [],
+  "session": {
+   "id": "s",
+   "alive": true,
+   "asking": false,
+   "asked_at": null,
+   "snippet": "",
+   "last_activity": 1000,
+   "recent": []
+  },
+  "subagents": [],
+  "worktrees": [],
+  "prs": null,
+  "prs_ok": true
+ },
+ "steps": [
+  {
+   "state": {
+    "working_on": [],
+    "waiting_on_user": [],
+    "items": [
+     {
+      "id": "#38",
+      "kind": "comment",
+      "title": "t",
+      "stage": "in_progress"
+     },
+     {
+      "id": "#40",
+      "kind": "comment",
+      "title": "t",
+      "stage": "new"
+     }
+    ]
+   }
+  },
+  {
+   "state": {
+    "working_on": [
+     {
+      "about": "38",
+      "what": "fixing"
+     }
+    ],
+    "waiting_on_user": [
+     {
+      "about": "40",
+      "question": "q"
+     }
+    ],
+    "items": [
+     {
+      "id": "#38",
+      "kind": "comment",
+      "title": "t",
+      "stage": "in_progress"
+     },
+     {
+      "id": "#40",
+      "kind": "comment",
+      "title": "t",
+      "stage": "new"
+     }
+    ]
+   }
+  }
+ ]
+}

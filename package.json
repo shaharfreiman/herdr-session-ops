@@ -1,0 +1,15 @@
+{
+  "name": "herdr-session-ops",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Herdr ops panel and world view for Claude Code sessions.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "sh test.sh",
+    "reload": "for m in session-ops session-ops-ask session-ops-room; do touch -h \"${HERDR_APP_HOME:-$HOME/.config/herdr-app}/mods/$m\"; done"
+  }
+}

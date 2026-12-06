@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "session ops",
+  "palette": [{ "title": "session ops", "command": "tab.new", "args": { "name": "ops", "mod": "session-ops" }, "words": "ops sessions world" }]
+}

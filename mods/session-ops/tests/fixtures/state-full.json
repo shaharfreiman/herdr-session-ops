@@ -1,0 +1,15 @@
+{
+  "updated": "2026-12-02T11:40:00Z",
+  "working_on": [{"about": "C12", "what": "rewriting the retry loop"}, {"about": "flaky CI", "what": "reading the last three runs"}],
+  "waiting_on_user": [{"about": "RC3", "question": "accept this divergence?", "since": "2026-12-02T11:20:00Z"}],
+  "items": [
+    {"id": "C12", "kind": "comment", "title": "retry loop leaks", "stage": "in_progress", "batch": "3", "link": "https://example.com/c12", "note": "touches the worker"},
+    {"id": "C13", "kind": "comment", "title": "rename the flag", "stage": "delegated", "stale": true},
+    {"id": "C14", "kind": "comment", "title": "drop the old path", "stage": "done_local", "batch": "3"},
+    {"id": "RC3", "kind": "rc", "title": "header case differs", "stage": "waiting_on_user", "source": "prod watcher"},
+    {"id": "RC4", "kind": "rc", "title": "empty body", "stage": "shipped", "batch": "2"}
+  ],
+  "batches": [{"id": "3", "items": ["C12", "C14"], "state": "shipping", "pr": 41}, {"id": "2", "items": ["RC4"], "state": "shipped", "pr": 40}],
+  "sources": [{"name": "prod watcher", "last_report": "2026-12-02T11:30:00Z", "ok": true}],
+  "session": {"id": "sess-1", "peer": "ab12cd"}
+}

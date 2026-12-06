@@ -1,0 +1,15 @@
+{
+  "base": {
+    "at": 1000,
+    "config": {"name": "t", "kinds": {"comment": {"label": "Comment", "short": "#", "look": "b"}}, "batches": {"label": "Batch"}, "world": {"default": "bar"}},
+    "config_dir": "/x",
+    "state": {"working_on": [], "waiting_on_user": [], "items": [{"id": "C6", "kind": "comment", "title": "t", "stage": "shipping", "batch": "4"}], "batches": [{"id": "4", "items": ["C6"], "state": "pushed", "pr": 9}]},
+    "state_ok": true, "state_error": null, "warnings": [],
+    "session": {"id": "s", "alive": true, "asking": false, "asked_at": null, "snippet": "", "last_activity": 1000, "recent": []},
+    "subagents": [], "worktrees": [], "prs": {"9": {"state": "OPEN", "mergeable": "MERGEABLE", "checks": {"passed": 1, "failed": 0, "running": 0}, "conflicts": false, "url": ""}}, "prs_ok": true
+  },
+  "steps": [
+    {},
+    {"ticks": 0, "prs": null, "prs_ok": false, "state": {"working_on": [{"about": "C6", "what": "x"}], "waiting_on_user": [], "items": [{"id": "C6", "kind": "comment", "title": "t", "stage": "in_progress", "batch": "4"}], "batches": [{"id": "4", "items": ["C6"], "state": "pushed", "pr": 9}]}}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "min fixture",
+  "session": {"role": "orchestrator"},
+  "state": "./state.json",
+  "kinds": {"comment": {"label": "Review comment", "short": "#", "look": "b"}},
+  "sections": ["waiting", "items"],
+  "world": {"default": "bar"}
+}

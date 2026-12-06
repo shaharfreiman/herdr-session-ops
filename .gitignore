@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+gpui-kit.d.ts
+mods/**/jsconfig.json
+.superpowers/
+.DS_Store
+demo/
+*.mp4
+*.mov
+*.gif
+!docs/demo.mp4
+!docs/demo.gif

@@ -1,0 +1,18 @@
+{
+  "base": {
+    "at": 1000,
+    "config": {"name": "t", "kinds": {"comment": {"label": "Comment", "short": "#", "look": "b"}}, "world": {"default": "bar"}},
+    "config_dir": "/x",
+    "state": {"working_on": [], "waiting_on_user": [], "items": [{"id": "C3", "kind": "comment", "title": "t", "stage": "delegated"}]},
+    "state_ok": true, "state_error": null, "warnings": [],
+    "session": {"id": "old", "alive": false, "asking": false, "asked_at": null, "snippet": "", "last_activity": 900, "recent": []},
+    "subagents": [], "worktrees": [], "prs": null, "prs_ok": true
+  },
+  "steps": [
+    {"at": 1000},
+    {"at": 1300},
+    {"at": 1590},
+    {"at": 1610},
+    {"at": 1700, "subagents": [{"id": "a3", "labels": ["C3"], "description": "C3: fix", "implements": true, "since": 1700, "finished": false, "cancelled": false}]}
+  ]
+}

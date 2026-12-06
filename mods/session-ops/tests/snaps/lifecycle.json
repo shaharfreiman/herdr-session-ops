@@ -1,0 +1,24 @@
+{
+  "base": {
+    "at": 1000,
+    "config": {"name": "t", "kinds": {"comment": {"label": "Comment", "short": "#", "look": "b"}}, "batches": {"label": "Batch"}, "world": {"default": "bar"}},
+    "config_dir": "/x",
+    "state": {"working_on": [], "waiting_on_user": [], "items": [{"id": "C1", "kind": "comment", "title": "t", "stage": "new", "batch": "1"}], "batches": [{"id": "1", "items": ["C1"], "state": "collecting"}]},
+    "state_ok": true, "state_error": null, "warnings": [],
+    "session": {"id": "s", "alive": true, "asking": false, "asked_at": null, "snippet": "", "last_activity": 1000, "recent": []},
+    "subagents": [], "worktrees": [], "prs": {}, "prs_ok": true
+  },
+  "steps": [
+    {},
+    {"state": {"working_on": [{"about": "C1", "what": "x"}], "waiting_on_user": [], "items": [{"id": "C1", "kind": "comment", "title": "t", "stage": "in_progress", "batch": "1"}], "batches": [{"id": "1", "items": ["C1"], "state": "collecting"}]}},
+    {"state": {"working_on": [], "waiting_on_user": [], "items": [{"id": "C1", "kind": "comment", "title": "t", "stage": "delegated", "batch": "1"}], "batches": [{"id": "1", "items": ["C1"], "state": "collecting"}]},
+     "subagents": [{"id": "a1", "labels": ["C1"], "description": "C1: fix", "implements": true, "since": 0, "finished": false, "cancelled": false}]},
+    {"ticks": 160, "state": {"working_on": [], "waiting_on_user": [], "items": [{"id": "C1", "kind": "comment", "title": "t", "stage": "done_local", "batch": "1"}], "batches": [{"id": "1", "items": ["C1"], "state": "collecting"}]},
+     "subagents": [{"id": "a1", "labels": ["C1"], "description": "C1: fix", "implements": true, "since": 0, "finished": true, "cancelled": false}]},
+    {"state": {"working_on": [], "waiting_on_user": [], "items": [{"id": "C1", "kind": "comment", "title": "t", "stage": "ready", "batch": "1"}], "batches": [{"id": "1", "items": ["C1"], "state": "pushed"}]}},
+    {"state": {"working_on": [], "waiting_on_user": [], "items": [{"id": "C1", "kind": "comment", "title": "t", "stage": "shipping", "batch": "1"}], "batches": [{"id": "1", "items": ["C1"], "state": "pushed", "pr": 7}]},
+     "prs": {"7": {"state": "OPEN", "mergeable": "MERGEABLE", "checks": {"passed": 1, "failed": 0, "running": 0}, "conflicts": false, "url": ""}}},
+    {"ticks": 200, "state": {"working_on": [], "waiting_on_user": [], "items": [{"id": "C1", "kind": "comment", "title": "t", "stage": "shipped", "batch": "1"}], "batches": [{"id": "1", "items": ["C1"], "state": "shipped", "pr": 7}]},
+     "prs": {"7": {"state": "MERGED", "mergeable": "UNKNOWN", "checks": {"passed": 1, "failed": 0, "running": 0}, "conflicts": false, "url": ""}}}
+  ]
+}

@@ -1,0 +1,150 @@
+{
+ "base": {
+  "at": 1000,
+  "config": {
+   "name": "t",
+   "kinds": {
+    "comment": {
+     "label": "Comment",
+     "short": "#",
+     "look": "b"
+    },
+    "rc": {
+     "label": "Root cause",
+     "short": "",
+     "look": "a"
+    }
+   },
+   "sources": [
+    {
+     "name": "prod watcher",
+     "brings": "rc",
+     "stale_min": 30
+    },
+    {
+     "name": "pr watcher",
+     "brings": "comment",
+     "stale_min": 30
+    }
+   ],
+   "world": {
+    "default": "bar"
+   }
+  },
+  "config_dir": "/x",
+  "state": {
+   "working_on": [],
+   "waiting_on_user": [],
+   "items": [],
+   "sources": [
+    {
+     "name": "prod watcher",
+     "last_report": "1970-01-01T00:16:00Z",
+     "ok": true
+    },
+    {
+     "name": "pr watcher",
+     "last_report": "1970-01-01T00:16:00Z",
+     "ok": true
+    }
+   ]
+  },
+  "state_ok": true,
+  "state_error": null,
+  "warnings": [],
+  "session": {
+   "id": "s",
+   "alive": true,
+   "asking": false,
+   "asked_at": null,
+   "snippet": "",
+   "last_activity": 1000,
+   "recent": []
+  },
+  "subagents": [],
+  "worktrees": [],
+  "prs": null,
+  "prs_ok": true
+ },
+ "steps": [
+  {},
+  {
+   "ticks": 300,
+   "state": {
+    "working_on": [],
+    "waiting_on_user": [],
+    "items": [
+     {
+      "id": "RC7",
+      "kind": "rc",
+      "title": "t",
+      "stage": "new",
+      "source": "prod watcher"
+     },
+     {
+      "id": "C7",
+      "kind": "comment",
+      "title": "t",
+      "stage": "new",
+      "source": "pr watcher"
+     },
+     {
+      "id": "C8",
+      "kind": "comment",
+      "title": "t",
+      "stage": "new"
+     }
+    ],
+    "sources": [
+     {
+      "name": "prod watcher",
+      "last_report": "1970-01-01T00:16:00Z",
+      "ok": true
+     },
+     {
+      "name": "pr watcher",
+      "last_report": "1970-01-01T00:16:00Z",
+      "ok": true
+     }
+    ]
+   }
+  },
+  {
+   "at": 4000,
+   "ticks": 0,
+   "state": {
+    "working_on": [],
+    "waiting_on_user": [],
+    "items": [],
+    "sources": [
+     {
+      "name": "prod watcher",
+      "last_report": "1970-01-01T00:16:00Z",
+      "ok": true
+     },
+     {
+      "name": "pr watcher",
+      "last_report": "1970-01-01T01:06:00Z",
+      "ok": false
+     }
+    ]
+   }
+  },
+  {
+   "ticks": 0,
+   "config": {
+    "name": "t",
+    "kinds": {
+     "comment": {
+      "label": "Comment",
+      "short": "#",
+      "look": "b"
+     }
+    },
+    "world": {
+     "default": "bar"
+    }
+   }
+  }
+ ]
+}

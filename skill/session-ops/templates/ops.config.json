@@ -1,0 +1,23 @@
+{
+  "name": "example review",
+  "session": {"role": "orchestrator", "name": "the review orchestrator"},
+  "state": "./ops-state.json",
+  "kinds": {
+    "comment": {"label": "Review comment", "short": "#", "look": "b", "stages": {"done_local": "done locally"}},
+    "bug": {"label": "Bug", "short": "B", "look": "a"}
+  },
+  "sections": ["waiting", "working", "batches", "items", "sessions", "sources", "actions"],
+  "batches": {"label": "Batch", "pr_repo": "OWNER/REPO"},
+  "sources": [{"name": "bug watcher", "brings": "bug", "stale_min": 30}],
+  "actions": [
+    {"id": "merge", "on": "batch", "when": "pr_open", "label": "Merge",
+     "run": ["gh", "pr", "merge", "{pr}", "--repo", "{pr_repo}", "--squash"],
+     "then_tell_session": "Batch {id} PR #{pr} was merged from the panel. Move its items to shipped."}
+  ],
+  "world": {"default": "bar"},
+  "guide": {
+    "flow": "A bug watcher reports each new bug, and the orchestrator triages it and hands the fix to a subagent. You decide anything that changes behavior. Fixed bugs are pushed and ship together in the next batch PR, which you merge.",
+    "ship": "the batch PR in OWNER/REPO"
+  },
+  "never_show": ["production data values", "secrets", "user identifiers"]
+}

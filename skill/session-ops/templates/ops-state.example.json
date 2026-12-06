@@ -1,0 +1,28 @@
+{
+  "updated": "2026-12-02T11:40:00Z",
+  "working_on": [
+    {"about": "C12", "what": "rewriting the retry loop"},
+    {"about": "flaky CI", "what": "finding which test times out"}
+  ],
+  "waiting_on_user": [
+    {"about": "B3", "question": "accept this difference as is?", "since": "2026-12-02T11:20:00Z"}
+  ],
+  "items": [
+    {"id": "C12", "kind": "comment", "title": "retry loop leaks", "stage": "in_progress", "batch": "3", "link": "https://github.com/OWNER/REPO/pull/1#discussion_r1", "note": "orchestrator rewriting"},
+    {"id": "C13", "kind": "comment", "title": "missing timeout", "stage": "delegated", "batch": "3", "note": "subagent on it"},
+    {"id": "C9", "kind": "comment", "title": "rename helper", "stage": "ready", "batch": "3"},
+    {"id": "B3", "kind": "bug", "title": "header order differs", "stage": "waiting_on_user", "source": "bug watcher"},
+    {"id": "B4", "kind": "bug", "title": "empty body crash", "stage": "new", "source": "bug watcher"},
+    {"id": "B1", "kind": "bug", "title": "slow startup", "stage": "shipped", "batch": "2"},
+    {"id": "C2", "kind": "comment", "title": "typo in log line", "stage": "accepted"},
+    {"id": "C5", "kind": "comment", "title": "use a different library", "stage": "rejected"}
+  ],
+  "batches": [
+    {"id": "2", "items": ["B1"], "state": "shipped", "pr": 40},
+    {"id": "3", "items": ["C12", "C13", "C9"], "state": "collecting"}
+  ],
+  "sources": [
+    {"name": "bug watcher", "last_report": "2026-12-02T11:30:00Z", "ok": true}
+  ],
+  "session": {"id": "00000000-0000-0000-0000-000000000000", "peer": "orchestrator"}
+}

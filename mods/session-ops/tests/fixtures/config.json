@@ -1,0 +1,1 @@
+{"name":"fixture","session":{"role":"orchestrator"},"state":"./state.json","kinds":{"comment":{"label":"Review comment","short":"#","look":"b"},"rc":{"label":"Root cause","short":"RC","look":"a"}},"sections":["waiting","working","items","sessions"],"world":{"default":"bar"}}

@@ -1,0 +1,203 @@
+import { makeNav, rect, circle } from "../../stage/nav.js";
+import { GRID } from "./hd/grid.js";
+
+const dir = "mods/session-ops/sim/themes/critters/hd";
+
+const ITEM = [18, 16];
+const STAFF = [12, 21];
+const FOOT = { x: 9, y: 15 };
+
+export const LAYOUT = {
+  W: 224, H: 528,
+  route: [0, 0, 224, 46],
+  backDoor: [104, 124],
+  wing: { x0: 6, y0: 62, x1: 92, y1: 150, door: [36, 60] },
+  lobby: { x0: 98, y0: 62, x1: 218, y1: 150, door: [140, 166] },
+  innerDoor: [106, 126],
+  desk: [128, 76, 210, 90],
+  cabinet: [71, 131, 89, 149],
+  yard: { x0: 8, y0: 184, x1: 100, y1: 296, gate: [48, 69] },
+  logs: [[69, 207, 89, 217], [25, 255, 45, 265]],
+  field: { x0: 124, y0: 184, x1: 216, y1: 296, gate: [152, 173] },
+  dummies: [[192, 200, 200, 209], [134, 272, 142, 281]],
+  sanctuary: { x0: 8, y0: 320, x1: 108, y1: 396, gate: [48, 69] },
+  pond: [76, 363, 99, 381],
+  tree: [20, 388, 4],
+  hut: [193, 325, 219, 346],
+  shore: 420,
+  pier: [140, 390, 204, 444],
+};
+
+const L = LAYOUT;
+const box = ({ x0, y0, x1, y1, gate: [g0, g1] }) => [
+  rect(x0, y0, g0 - 1, y0 + 5), rect(g1 + 1, y0, x1, y0 + 5), rect(x0, y0, x0 + 5, y1), rect(x1 - 5, y0, x1, y1), rect(x0, y1 - 5, x1, y1),
+];
+const BLOCKED = [
+  rect(0, 46, L.backDoor[0] - 1, 59), rect(L.backDoor[1] + 1, 46, 224, 59),
+  rect(0, 46, 6, 162), rect(218, 46, 224, 162),
+  rect(0, 150, L.wing.door[0] - 1, 162), rect(L.wing.door[1] + 1, 150, L.lobby.door[0] - 1, 162), rect(L.lobby.door[1] + 1, 150, 224, 162),
+  rect(92, 46, 98, L.innerDoor[0] - 1), rect(92, L.innerDoor[1] + 1, 98, 162),
+  rect(...L.desk), rect(...L.cabinet),
+  ...box(L.yard), ...L.logs.map((r) => rect(...r)),
+  ...box(L.field), ...L.dummies.map((r) => rect(...r)),
+  ...box(L.sanctuary), rect(...L.pond), circle(...L.tree),
+  rect(...L.hut),
+];
+const OPEN = [rect(-48, -8, 280, 46), rect(0, 46, 224, L.shore), rect(-48, 162, 12, 186), rect(...L.pier)];
+
+export const NAV = { bounds: [-48, -32, 280, 544], open: OPEN, blocked: BLOCKED, cell: 4, foot: FOOT };
+
+const at = (pts, act) => pts.map(([x, y]) => ({ x, y, act }));
+const xy = (pts) => pts.map(([x, y]) => ({ x, y }));
+
+export const world = {
+  W: L.W, H: L.H,
+  scale: 2,
+  sizes: { item: ITEM, staff: STAFF },
+  fixing: "clinic",
+  zones: { line: [8, 180, 100, 296], ask: [100, 80, 216, 124], fix: [6, 46, 100, 160], served: [124, 180, 216, 296], ready: [136, 384, 208, 440], residents: [8, 316, 112, 400] },
+  disguise: false,
+  readyProp: "crate",
+  sprites: { walkers: 3, task: "task" },
+  props: { catch: "capsule", scan: "binoculars", idle: null, driver: "wrench" },
+  carrierLabel: "FERRY {n}",
+  residentName: "{id}: accepted as is, lives in the Sanctuary garden",
+  spots: {
+    seats: xy([[134, 90], [158, 90], [182, 90], [134, 114], [158, 114], [182, 114]]),
+    orch: { home: { x: 164, y: 52 }, bell: { x: 190, y: 52 }, stand: (s) => ({ x: s.x + 3, y: 52 }), idle: [
+      { x: 140, y: 52, word: "files" }, { x: 170, y: 52, word: "files" }, { x: 192, y: 124, word: "plants" }, { x: 108, y: 126, word: "plants" }, { x: 56, y: 298, word: "plants" },
+    ] },
+    hang: [
+      ...at([[22, 200], [32, 208]], "pit"),
+      ...at([[72, 222], [26, 236]], "logs"),
+      ...at([[60, 246], [76, 262]], "toys"),
+      ...at([[54, 222], [80, 240], [44, 270], [36, 230], [18, 268], [52, 198], [76, 268]], "roam"),
+    ],
+    served: at([[140, 216], [168, 216], [132, 198], [164, 196], [180, 250], [148, 260], [178, 268]], "spar"),
+    ready: xy([[142, 396], [162, 396], [182, 396], [142, 414], [182, 414], [162, 414]]),
+    residents: xy([[16, 330], [44, 334], [74, 330], [18, 354], [48, 352], [74, 344], [36, 368], [58, 370]]),
+    residentGate: { x: 48, y: 322 },
+    clinic: {
+      stations: xy([[20, 80], [46, 80], [72, 80]]),
+      patients: xy([[16, 62], [42, 62], [68, 62]]),
+      entry: { x: 20, y: 124 },
+      handoff: { x: 40, y: 164 },
+      visitors: xy([[30, 108], [58, 108]]),
+    },
+    intake: { spawn: { x: 248, y: 16 }, meet: { x: 184, y: 14 }, scoutMeet: { x: 160, y: 16 }, entrance: { x: 104, y: 24 } },
+    exit: { x: -36, y: 166 },
+    pushback: { door: { x: 104, y: 24 }, toss: { x: 48, y: 4 }, off: { x: -36, y: 8 } },
+    scout: { home: { x: 196, y: 22 }, nap: { x: 204, y: 0 }, patrol: xy([[16, 10], [68, 22], [140, 6], [192, 20]]) },
+    courier: {
+      size: [28, 40], park: { x: 150, y: 318 }, away: { x: 260, y: -80 }, returnFrom: { x: -60, y: 220 }, curb: { x: 128, y: 366 },
+      driverHome: { x: 184, y: 368 }, driverNap: { x: 180, y: 346 }, driverWork: xy([[132, 334], [186, 366], [124, 352]]),
+    },
+    carrier: { kind: "vehicle", size: [72, 24], enter: { x: -100, y: 446 }, park: { x: 130, y: 446 }, exit: { x: 300, y: 470 }, door: { x: 162, y: 426 } },
+  },
+};
+
+export default {
+  id: "critters",
+  name: "CRITTERS",
+  dir,
+  background: `${dir}/world.png`,
+  glow: null,
+  nouns: {
+    venue: "healing center", counter: "healer's desk", bartender: "healer", cook: "medic bot", kitchen: "recovery wing", promoter: "scout trainer",
+    taxi: "courier balloon", driver: "courier", bus: "League ferry", stop: "pier", drink: "tonic", dish: "healing",
+    tables: "play yard", street: "route", prod: "the League island", servedPlace: "training field", hangDesc: "romping in the play yard: not picked up yet",
+  },
+  words: {
+    hang_pit: ["*SPLOOSH*", "*DIVES IN*"],
+    hang_logs: ["*CLIMBS*", "*HOP*"],
+    hang_toys: ["*SQUEAK*", "*BOUNCE*"],
+    hang_roam: ["*CHIRP*", "*SNIFF*", "*ZOOMIES*", "*PURR*"],
+    served: ["*SPAR*", "*DASH*", "HYAH!", "*TAIL WHIP*"],
+    ask: ["?!", "HEALER?"],
+    talk: ["*CHIRP?*", "*HOLDS STILL*"],
+    fixing: ["*GLOWING*", "*DOZES*"],
+    stop: ["FERRY?", "*PEEKS OUT*"],
+    resident: ["*NAP*", "HOME!", "*SUNBATHES*"],
+    convinced: ["*WOBBLE*", "*CLICK*"],
+    angry: ["*HISS*!"],
+    thrown: ["*EEP*"],
+    tossed: ["*RUSTLE*"],
+    walkoff: ["*SCAMPERS*"],
+    deliver: ["{id}, ALL BETTER"],
+    coming: ["ON MY WAY"],
+    gotit: ["NOTED"],
+    ring: ["*CHIME*", "YOUR CALL!"],
+    callover: ["{id}, UP HERE"],
+    listen: ["SAY AAH", "LET ME LOOK"],
+    idle: ["*FILES*"],
+    files: ["*FILES CHARTS*", "*STAMPS*"],
+    plants: ["*WATERS*", "*PRUNES*"],
+    cooking: ["*BEEP*", "*WHIRR*", "SCANNING"],
+    orderup: ["ALL HEALED!"],
+    calledoff: ["POWERING DOWN"],
+    lure: ["GO, CAPSULE!"],
+    hey: ["A WILD ONE!"],
+    thisway: ["IN WE GO"],
+    stayout: ["BACK YOU GO"],
+    again: ["YOU AGAIN?"],
+    flyers: ["*LOOKS*", "ANY WILD?"],
+    scoutIdle: ["*STRETCH*", "*JOGS*", "10 MORE!"],
+    driverIdle: ["*CHECKS ROPES*", "*TESTS BURNER*"],
+    found: ["{n} CAPSULES!"],
+    nothing: ["NO MAIL"],
+    kick: ["*FWOOSH*", "COME ON!!"],
+    busask: ["YOUR OK?"],
+    busgo: ["CAST OFF?"],
+    busstamp: ["NEED A STAMP"],
+    busci: ["LOADING..."],
+  },
+  say: {
+    open: "The healing center opens its doors.",
+    calledOff: "{id}'s medic bot was called off and rolls back to its dock.",
+    cookFix: "A medic bot starts healing {id} in a pod (a fix).",
+    cookTopic: "A medic bot starts on {id}.",
+    cookInvestigate: "A medic bot scans {id} in a pod (an investigation).",
+    orderUp: "{id}'s medic bot is done and walks it out of the recovery wing.",
+    busLeaves: "Batch {n} is merged: the League ferry casts off for the League island (prod).",
+    busArrivesPr: "The League ferry for batch {n} docks at the pier: the batch PR (#{pr}) is {status}.",
+    busArrives: "The League ferry for batch {n} docks at the pier.",
+    questionBack: "{id} comes back to the healer's desk: the healer has a question about it.",
+    nff: "{id} turned up in the tall grass again after the deploy (NOT FULLY FIXED): the scout trainer catches it again.",
+    recruited: "The scout trainer spotted {id} in the tall grass and throws a capture capsule.",
+    taxiIn: "{id} arrives in a capsule on the courier balloon.",
+    accepted: "{id} is accepted as is: it moves into the Sanctuary garden for good.",
+    pushback: "{id} was pushed back: it scampers back into the tall grass.",
+    done: "{id} is done and heads home along the trail.",
+    asking: "{id} needs YOUR decision: the healer rings the desk chime.",
+    talk: "The healer calls {id} up to the desk for a checkup.",
+    fixing: "{id} goes into a healing pod: a medic bot is working on it.",
+    dishWait: "{id} waits in the recovery wing.",
+    served: "{id} is healed (fix committed): it trains on the training field.",
+    ready: "{id} is pushed: it waits in a travel basket on the pier.",
+    onBus: "{id}'s basket is carried onto the League ferry.",
+    offBus: "{id}'s basket is carried off the ferry.",
+    taskAsks: "{label} asks you: {q}",
+    taskWork: "{label}: {title}",
+    taxiOut: "The courier balloon lifts off to check its source for new arrivals.",
+  },
+  tour: [
+    { key: "read", rect: [0, 0, 224, 528], title: "How to read the center", text: "Every critter is one item {orchestrator} tracks: a red tag is {kindA} and a blue tag is {kindB} (the tag text names the item), an amber tag is orchestrator work that is not a tracked item. A blinking tag means it is waiting on YOU. Click any critter, person or vehicle to see what it means." },
+    { key: "scout", rect: [0, 0, 224, 46], title: "Route and tall grass", needs: "scout", text: "The scout trainer is {scoutWho}. A new item it reports pops up as a wild critter in the tall grass, and the scout throws a capture capsule and walks it in. Jogging and stretching = idle, patrolling with binoculars = checking, asleep in the grass = the watcher is down or stale. Items marked “{stage:rejected}” scamper back into the grass." },
+    { key: "orch", rect: [98, 46, 224, 162], title: "Lobby and healer's desk", text: "The healer is {orchestrator}. A critter on a waiting mat is {stage:in_progress}: being handled now. When the healer rings the desk chime and the tag blinks, it is {stage:waiting_on_user}: answer in {orchestrator}'s pane. Filing charts or watering plants = idle." },
+    { key: "fixers", rect: [0, 46, 98, 162], title: "Recovery wing", text: "Each medic bot is a subagent {orchestrator} started. A critter in a healing pod is {stage:delegated}: that bot works on it (a fix or an investigation). When the bot is done, it walks the critter out the back door." },
+    { key: "waiting", rect: [8, 180, 104, 300], title: "Play yard", text: "Critters marked “{stage:new}”: nobody is handling them yet. They romp in the ball pit, on the logs and with the toys until the healer calls them in." },
+    { key: "done", rect: [120, 180, 220, 300], title: "Training field", text: "Critters marked “{stage:done_local}” spar and run here: the work is done and waits for what comes next." },
+    { key: "residents", rect: [8, 304, 112, 400], title: "Sanctuary garden", needs: "residents", text: "Items marked “{stage:accepted}”: closed as fine as is. They live here for good, so you can always see what was accepted." },
+    { key: "courier", rect: [116, 298, 224, 396], title: "Balloon pad", needs: "courier", text: "The courier is {courierWho}: the balloon lifts off to check its source and lands with new items in capsules. Checking ropes = idle between checks, asleep by the hut = the watcher is down or stale, a roaring burner = it is erroring." },
+    { key: "carrier", rect: [112, 380, 224, 528], title: "Pier and League ferry", needs: "carrier", text: "Critters marked “{stage:ready}” wait in travel baskets on the pier. Each ferry is one {batch}: the items that ship together in {carrierWhat}. Baskets go aboard when the PR opens, and it sails to the League island (prod) when you merge. Click the ferry to merge or send the PR. A B8 marker on a tag means it is counted for {batch} 8." },
+  ],
+  names: {
+    bartender: "HEALER (orchestrator)",
+    cook: "MEDIC BOT (subagent on {id})",
+    promoter: "SCOUT TRAINER (watcher)",
+    taxi: "COURIER BALLOON (second watcher)",
+    driver: "COURIER (second watcher)",
+    bus: "LEAGUE FERRY (batch {n})",
+  },
+  world: { ...world, nav: makeNav({ ...NAV, cell: 4, foot: FOOT, grid: GRID || undefined }) },
+};

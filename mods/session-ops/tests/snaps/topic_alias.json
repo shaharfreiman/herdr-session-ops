@@ -1,0 +1,101 @@
+{
+ "base": {
+  "at": 1000,
+  "config": {
+   "name": "t",
+   "kinds": {
+    "comment": {
+     "label": "Comment",
+     "short": "#",
+     "look": "b"
+    }
+   },
+   "world": {
+    "default": "bar"
+   }
+  },
+  "config_dir": "/x",
+  "state": {
+   "working_on": [],
+   "waiting_on_user": [],
+   "items": []
+  },
+  "state_ok": true,
+  "state_error": null,
+  "warnings": [],
+  "session": {
+   "id": "s",
+   "alive": true,
+   "asking": false,
+   "asked_at": null,
+   "snippet": "",
+   "last_activity": 1000,
+   "recent": []
+  },
+  "subagents": [],
+  "worktrees": [],
+  "prs": null,
+  "prs_ok": true
+ },
+ "steps": [
+  {
+   "subagents": [
+    {
+     "id": "m1",
+     "labels": [],
+     "description": "memory: investigate heap bursts",
+     "implements": false,
+     "since": 0,
+     "finished": false,
+     "cancelled": false
+    }
+   ]
+  },
+  {
+   "state": {
+    "working_on": [
+     {
+      "about": "memory-bursts",
+      "what": "picking a fix"
+     }
+    ],
+    "waiting_on_user": [],
+    "items": []
+   },
+   "subagents": [
+    {
+     "id": "m1",
+     "labels": [],
+     "description": "memory: investigate heap bursts",
+     "implements": false,
+     "since": 0,
+     "finished": true,
+     "cancelled": false
+    }
+   ]
+  },
+  {
+   "state": {
+    "working_on": [],
+    "waiting_on_user": [
+     {
+      "about": "memory-bursts",
+      "question": "which fix?"
+     }
+    ],
+    "items": []
+   },
+   "subagents": [
+    {
+     "id": "m1",
+     "labels": [],
+     "description": "memory: investigate heap bursts",
+     "implements": false,
+     "since": 0,
+     "finished": true,
+     "cancelled": false
+    }
+   ]
+  }
+ ]
+}
